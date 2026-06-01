@@ -1,0 +1,11 @@
+services:
+  polymarket-monitor:
+    build: .
+    container_name: polymarket-monitor
+    restart: unless-stopped          # auto-restart on crash or host reboot
+    env_file:
+      - .env                         # secrets loaded from your local .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro   # rules (read-only)
+      - ./data:/app/data                     # persistent SQLite state
+    # No ports exposed: this tool makes only outbound HTTPS calls.

@@ -1,0 +1,31 @@
+# systemd service for running the monitor 24/7 on Linux / Raspberry Pi.
+#
+# Install:
+#   1. Edit the paths/User below to match your setup.
+#   2. sudo cp systemd/polymarket-monitor.service /etc/systemd/system/
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl enable --now polymarket-monitor
+#   5. Watch logs:  journalctl -u polymarket-monitor -f
+
+[Unit]
+Description=Polymarket position monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change 'pi' to your username and the path to wherever you cloned the repo.
+User=pi
+WorkingDirectory=/home/pi/polymarket-monitor
+ExecStart=/home/pi/polymarket-monitor/.venv/bin/python -m src.main
+
+# Resilience: restart on failure, with a short delay.
+Restart=on-failure
+RestartSec=10
+
+# Light hardening.
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

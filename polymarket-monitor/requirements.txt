@@ -1,0 +1,8 @@
+# Core HTTP + config
+requests>=2.31,<3
+PyYAML>=6.0,<7
+python-dotenv>=1.0,<2
+
+# Optional: only needed if you enable the Twilio SMS notifier.
+# Safe to leave installed even if unused.
+twilio>=9.0,<10

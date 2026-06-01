@@ -1,0 +1,43 @@
+# =============================================================================
+#  polymarket-monitor — behaviour & alert thresholds (NON-secret, safe to edit)
+#  Copy to "config.yaml" (or just edit this file and rename) and tune.
+# =============================================================================
+
+monitor:
+  # How often to check your positions, in seconds. 60s is plenty for most
+  # people and keeps you far under any rate limits. Lower = more responsive
+  # but more requests.
+  poll_interval_seconds: 60
+
+  # Minimum time between repeat alerts of the SAME rule on the SAME position.
+  # 3600 = at most one "+25% gain" alert per position per hour. Stops spam.
+  alert_cooldown_seconds: 3600
+
+  # Ignore tiny "dust" positions worth less than this many dollars.
+  min_position_value_usd: 1.0
+
+  # DEBUG | INFO | WARNING | ERROR
+  log_level: INFO
+
+  # Where to store the SQLite state file (snapshots + cooldowns).
+  state_db_path: state.db
+
+# Turn individual rules on/off here. Remove a line to disable that rule.
+enabled_rules:
+  - gain_pct          # position up by gain_pct %
+  - loss_pct          # position down by loss_pct %
+  - profit_target     # cash P/L >= profit_target_usd
+  - loss_limit        # cash P/L <= -loss_limit_usd
+  - prob_change       # outcome probability moved >= prob_change since baseline
+  - resolved          # market resolved
+  - volume_change     # market volume moved >= volume_change_pct
+  - liquidity_change  # market liquidity moved >= liquidity_change_pct
+
+thresholds:
+  gain_pct: 25.0             # alert at +25% P/L
+  loss_pct: 20.0             # alert at -20% P/L
+  profit_target_usd: 100.0   # alert when up $100
+  loss_limit_usd: 100.0      # alert when down $100
+  prob_change: 0.10          # alert on a 10-percentage-point price move
+  volume_change_pct: 0.50    # alert on a 50% volume swing
+  liquidity_change_pct: 0.50 # alert on a 50% liquidity swing
